@@ -1,0 +1,11 @@
+Trabalho-pratico-LTC-2026-2027.pdf
+Ficheiros-apoio-trabalho-pratico-LTC/
+.env
+config.ini
+target/
+bin/
+*.jar
+__pycache__/
+.venv/
+.vscode/
+.idea/
