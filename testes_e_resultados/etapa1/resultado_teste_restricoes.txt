@@ -1,0 +1,76 @@
+Changed database context to 'GayaPonto'.
+--- Preparacao: dados validos
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+T01 Numero mecanografico guarda os zeros iniciais - ESPERADO: 000123
+numero_mecanografico
+--------------------
+000123              
+
+(1 rows affected)
+T02 Numero mecanografico repetido - ESPERADO: ERRO UNIQUE em docente
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__docente__8D6FD73CFCA5FDEA'. Cannot insert duplicate key in object 'dbo.docente'. The duplicate key value is (000123).
+The statement has been terminated.
+T03 Email repetido - ESPERADO: ERRO UNIQUE em docente
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__docente__AB6E6164BCE11A68'. Cannot insert duplicate key in object 'dbo.docente'. The duplicate key value is (teste01@ispgaya.pt).
+The statement has been terminated.
+T04 Segundo docente na mesma disciplina-turma - ESPERADO: ERRO UNIQUE em atribuicao
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__atribuic__623223DE900AA3A8'. Cannot insert duplicate key in object 'dbo.atribuicao'. The duplicate key value is (1, 1).
+The statement has been terminated.
+T05 Horario com sala inexistente - ESPERADO: ERRO FK (tabela sala)
+Msg 547, Level 16, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+The INSERT statement conflicted with the FOREIGN KEY constraint "FK__horario__id_sala__5EBF139D". The conflict occurred in database "GayaPonto", table "dbo.sala", column 'id_sala'.
+The statement has been terminated.
+T06 Segunda aula no mesmo horario-data - ESPERADO: ERRO UNIQUE em aula
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__aula__7B5FC645C2394B15'. Cannot insert duplicate key in object 'dbo.aula'. The duplicate key value is (1, 2026-11-09).
+The statement has been terminated.
+T07 Presenca valida - ESPERADO: ACEITE
+
+(1 rows affected)
+T08 Segunda presenca na mesma aula - ESPERADO: ERRO UNIQUE em presenca
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__presenca__B19134FF2A638F97'. Cannot insert duplicate key in object 'dbo.presenca'. The duplicate key value is (1).
+The statement has been terminated.
+T09 Presenca numa aula inexistente - ESPERADO: ERRO FK (tabela aula)
+Msg 547, Level 16, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+The INSERT statement conflicted with the FOREIGN KEY constraint "FK__presenca__id_aul__75A278F5". The conflict occurred in database "GayaPonto", table "dbo.aula", column 'id_aula'.
+The statement has been terminated.
+T10 Docente da presenca obtido pela aula - ESPERADO: 000123
+numero_mecanografico
+--------------------
+000123              
+
+(1 rows affected)
+T11 Segunda mensagem para a mesma ativacao - ESPERADO: ERRO UNIQUE em correio_simulado
+Msg 2627, Level 14, State 1, Server DESKTOP-QORN6I3\SQLEXPRESS, Line 2
+Violation of UNIQUE KEY constraint 'UQ__correio___33E774C404670267'. Cannot insert duplicate key in object 'dbo.correio_simulado'. The duplicate key value is (1).
+The statement has been terminated.
+--- Fim: transacao desfeita - ESPERADO: 0 linhas
+numero_mecanografico
+--------------------
+
+(0 rows affected)
