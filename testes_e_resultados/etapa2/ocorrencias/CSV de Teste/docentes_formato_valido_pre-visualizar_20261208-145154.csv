@@ -1,0 +1,4 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;900001;CANDIDATO;OK;Pode ser inserida.;"900001;Rui Costa;rui.costa@ispgaya.pt;1"
+4;900002;CANDIDATO;OK;Pode ser inserida.;"900002;Costa; Ana;ana.costa@ispgaya.pt;1"
+5;900003;CANDIDATO;OK;Pode ser inserida.;"  900003 ; Ana Lopes ; ANA.LOPES@ISPGAYA.PT ; 0 "

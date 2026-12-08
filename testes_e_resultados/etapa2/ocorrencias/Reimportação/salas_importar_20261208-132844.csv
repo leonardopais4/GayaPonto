@@ -1,0 +1,5 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;S04;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"S04;Edifício Principal;45"
+3;S02;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"S02;Edifício Principal;35"
+4;S01;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"S01;Edifício Principal;30"
+5;S03;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"S03;Edifício Principal;40"

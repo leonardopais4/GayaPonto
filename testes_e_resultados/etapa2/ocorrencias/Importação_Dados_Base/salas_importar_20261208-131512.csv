@@ -1,0 +1,5 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;S04;INSERIDO;OK;Pode ser inserida.;"S04;Edifício Principal;45"
+3;S02;INSERIDO;OK;Pode ser inserida.;"S02;Edifício Principal;35"
+4;S01;INSERIDO;OK;Pode ser inserida.;"S01;Edifício Principal;30"
+5;S03;INSERIDO;OK;Pode ser inserida.;"S03;Edifício Principal;40"

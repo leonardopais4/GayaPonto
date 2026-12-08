@@ -1,0 +1,5 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;EI2A;INSERIDO;OK;Pode ser inserida.;"EI2A;Engenharia Informática;2"
+3;EI1B;INSERIDO;OK;Pode ser inserida.;"EI1B;Engenharia Informática;1"
+4;EI2B;INSERIDO;OK;Pode ser inserida.;"EI2B;Engenharia Informática;2"
+5;EI1A;INSERIDO;OK;Pode ser inserida.;"EI1A;Engenharia Informática;1"

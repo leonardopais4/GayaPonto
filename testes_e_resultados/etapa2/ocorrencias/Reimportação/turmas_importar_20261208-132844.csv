@@ -1,0 +1,5 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;EI2A;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"EI2A;Engenharia Informática;2"
+3;EI1B;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"EI1B;Engenharia Informática;1"
+4;EI2B;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"EI2B;Engenharia Informática;2"
+5;EI1A;DUPLICADO_BD;CHAVE_EXISTENTE;A chave ja existe na base.;"EI1A;Engenharia Informática;1"

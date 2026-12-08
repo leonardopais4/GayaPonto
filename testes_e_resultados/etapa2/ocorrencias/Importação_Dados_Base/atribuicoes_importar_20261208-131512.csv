@@ -1,0 +1,13 @@
+﻿linha_origem;identificador;estado;codigo;motivo;dados
+2;BD/EI2A;INSERIDO;OK;Pode ser inserida.;"100008;BD;EI2A"
+3;PROG/EI1B;INSERIDO;OK;Pode ser inserida.;"100004;PROG;EI1B"
+4;BD/EI2B;INSERIDO;OK;Pode ser inserida.;"100011;BD;EI2B"
+5;SO/EI2A;INSERIDO;OK;Pode ser inserida.;"100009;SO;EI2A"
+6;MAT/EI1B;INSERIDO;OK;Pode ser inserida.;"100005;MAT;EI1B"
+7;SO/EI2B;INSERIDO;OK;Pode ser inserida.;"100012;SO;EI2B"
+8;PROG/EI1A;INSERIDO;OK;Pode ser inserida.;"100001;PROG;EI1A"
+9;FSC/EI1A;INSERIDO;OK;Pode ser inserida.;"100003;FSC;EI1A"
+10;FSC/EI1B;INSERIDO;OK;Pode ser inserida.;"100006;FSC;EI1B"
+11;LTC/EI2A;INSERIDO;OK;Pode ser inserida.;"100007;LTC;EI2A"
+12;LTC/EI2B;INSERIDO;OK;Pode ser inserida.;"100010;LTC;EI2B"
+13;MAT/EI1A;INSERIDO;OK;Pode ser inserida.;"100002;MAT;EI1A"
