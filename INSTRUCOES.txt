@@ -1,0 +1,179 @@
+GAYAPONTO - SISTEMA DE GESTAO DE PRESENCAS DE DOCENTES
+Instrucoes de instalacao, configuracao e execucao
+LTC 2026/2027 - ISPGAYA - Grupo [N.o do grupo]
+
+Todos os caminhos sao relativos a pasta onde este ficheiro esta.
+Nenhuma palavra-passe real esta incluida na entrega.
+
+======================================================================
+1. REQUISITOS
+======================================================================
+
+Testado em: [A PREENCHER no fim: Windows 10/11 64 bits, versoes exatas]
+
+- Windows 64 bits.
+- Microsoft SQL Server (Express ou superior), versao [A PREENCHER].
+- sqlcmd (linha de comandos do SQL Server). Confirmar com:
+      sqlcmd -?
+  Se nao existir, instalar "sqlcmd" da Microsoft (winget install sqlcmd).
+- Java: NAO e preciso instalar; o runtime vai em aplicacao_java\runtime.
+- PHP: [A PREENCHER na etapa 3].
+- Python 3.9 ou superior, com o lancador "py". Confirmar com:
+      py --version
+- Microsoft ODBC Driver 17 ou 18 for SQL Server. Ver o nome exato, depois de
+  instalar o pyodbc (ponto 4.1), com:
+      py -c "import pyodbc; print(pyodbc.drivers())"
+
+======================================================================
+2. PREPARAR O SQL SERVER (uma vez)
+======================================================================
+
+2.1 Autenticacao mista
+    O login da aplicacao usa autenticacao SQL Server. No SQL Server
+    Management Studio: botao direito no servidor > Properties > Security >
+    "SQL Server and Windows Authentication mode". Reiniciar o servico.
+
+2.2 TCP/IP (necessario para Java e PHP)
+    SQL Server Configuration Manager > SQL Server Network Configuration >
+    Protocols for SQLEXPRESS > TCP/IP > Enable.
+    Em TCP/IP > IP Addresses > IPAll: TCP Port = 1433 (e TCP Dynamic Ports vazio).
+    Reiniciar o servico "SQL Server (SQLEXPRESS)".
+
+======================================================================
+3. CRIAR A BASE DE DADOS
+======================================================================
+
+Abrir uma linha de comandos na pasta base_dados e correr:
+
+    criar_base_dados.bat localhost\SQLEXPRESS
+
+(substituir localhost\SQLEXPRESS pelo nome da instancia, se for outro)
+
+O script pede uma palavra-passe para o login gayaponto_app. Tem de ser forte
+(8 ou mais caracteres, com maiusculas, minusculas, algarismos e um simbolo)
+e, por causa do cmd, nao deve conter os caracteres  " & % ^ < > |
+Exemplo valido: Gaya#Ponto2027
+A opcao -C dos comandos aceita o certificado local do SQL Server.
+
+Depois corre, por ordem:
+    01_criar_base.sql           cria a base GayaPonto vazia
+    02_criar_tabelas.sql        cria as 13 tabelas, chaves e restricoes
+    03_criar_utilizador_app.sql cria o login gayaponto_app (so leitura/escrita de dados)
+    04_verificar_estrutura.sql  mostra o resumo
+
+Resultado esperado no fim (listas do script 04):
+    "(13 rows affected)" na lista de tabelas;
+    "(39 rows affected)" na lista de restricoes
+    (13 chaves primarias, 13 chaves estrangeiras, 13 unicidades).
+
+Correr os scripts um a um (alternativa ao .bat):
+    sqlcmd -S localhost\SQLEXPRESS -E -C -b -i 01_criar_base.sql
+    sqlcmd -S localhost\SQLEXPRESS -E -C -b -i 02_criar_tabelas.sql
+    sqlcmd -S localhost\SQLEXPRESS -E -C -b -i 03_criar_utilizador_app.sql -v APP_PASSWORD="<palavra-passe>"
+    sqlcmd -S localhost\SQLEXPRESS -E -C -b -i 04_verificar_estrutura.sql
+
+Recomecar do zero (APAGA a base, os dados e o login gayaponto_app):
+    sqlcmd -S localhost\SQLEXPRESS -E -C -i 99_apagar_base.sql
+    (mensagens "does not exist" podem ser ignoradas) e depois repetir este ponto 3.
+
+Testar as chaves e unicidades (nao altera dados; correr SEM a opcao -b):
+    Na pasta testes_e_resultados\etapa1:
+    sqlcmd -S localhost\SQLEXPRESS -E -C -i teste_restricoes.sql
+    11 testes. Cada "ESPERADO: ERRO UNIQUE/FK" deve ser seguido de uma mensagem
+    "Msg 2627" (UNIQUE) ou "Msg 547" (FOREIGN KEY); "ACEITE" de "(1 rows affected)";
+    a ultima consulta deve dar "(0 rows affected)".
+
+======================================================================
+4. CONFIGURAR AS APLICACOES
+======================================================================
+
+4.1 Python (importacao e exportacao)
+    Na pasta codigo_fonte\python:
+        py -m pip install pyodbc
+        copy config.exemplo.ini config.ini
+    Editar config.ini: em palavra_passe, a palavra-passe do login gayaponto_app
+    (ponto 3); em driver, o nome do ODBC Driver instalado (ponto 1).
+    O config.ini nao vai para o Git.
+
+4.2 PHP e Java: [A PREENCHER nas etapas 3 e 4]
+
+======================================================================
+5. PRIMEIRO ADMINISTRADOR (PHP)
+======================================================================
+
+[A PREENCHER na etapa 3]
+
+======================================================================
+6. IMPORTAR OS DADOS (Python)
+======================================================================
+
+Na pasta codigo_fonte\python. Dois comandos separados:
+
+    py importar.py pre-visualizar <tipo> <ficheiro.csv>
+        Mostra cada linha com estado (CANDIDATO, INVALIDO, DUPLICADO_FICHEIRO,
+         DUPLICADO_BD), codigo, dados e motivo, e os totais. NUNCA altera a base.
+         
+    py importar.py importar <tipo> <ficheiro.csv> [--confirmar]
+        Pede confirmacao (ou usa --confirmar), revalida contra a base atual e
+        insere os candidatos numa unica transacao (estado INSERIDO). Uma falha
+        tecnica reverte todas as insercoes dessa execucao.
+
+    <tipo>: docentes, disciplinas, turmas, salas, atribuicoes, horarios, aulas
+    As ocorrencias ficam em testes_e_resultados\etapa2\ocorrencias (CSV).
+    Erro estrutural (ficheiro vazio, cabecalho, separador, sintaxe, numero de
+    campos, quebra de linha em campo, codificacao): nada e escrito.
+
+6.1 Preparar o sistema (base vazia), pela ordem obrigatoria:
+    py importar.py importar docentes ..\..\dados\fornecidos\Dados_Base\docentes.csv
+    py importar.py importar disciplinas ..\..\dados\fornecidos\Dados_Base\disciplinas.csv
+    py importar.py importar turmas ..\..\dados\fornecidos\Dados_Base\turmas.csv
+    py importar.py importar salas ..\..\dados\fornecidos\Dados_Base\salas.csv
+    py importar.py importar atribuicoes ..\..\dados\fornecidos\Dados_Base\atribuicoes.csv
+    py importar.py importar horarios ..\..\dados\fornecidos\Dados_Base\horarios.csv
+    py importar.py importar aulas ..\..\dados\fornecidos\Dados_Base\aulas.csv
+    Inseridos esperados: 12, 6, 4, 4, 12, 24 e 388.
+    Repetir os mesmos comandos: todas as linhas DUPLICADO_BD, 0 inseridos.
+
+6.2 Ficheiros de erro (depois de 6.1, so pre-visualizar):
+    py importar.py pre-visualizar docentes ..\..\dados\fornecidos\Dados_Algoritmos\docentes_135_com_erros.csv
+        Esperado: 100 candidatos, 20 invalidos, 10 duplicados no ficheiro, 5 na base.
+    py importar.py pre-visualizar horarios ..\..\dados\fornecidos\Dados_Algoritmos\horarios_6_com_erros.csv
+        Esperado: 1 candidato, 3 invalidos, 1 duplicado no ficheiro, 1 na base.
+    Comparar com ocorrencias_esperadas_*.csv (as 4 primeiras colunas sao iguais).
+
+6.3 Testes automaticos (sem base de dados), na pasta testes_e_resultados\etapa2:
+        py test_importacao.py -v
+    Esperado: 7 testes, OK.
+    
+    Os restantes testes da Etapa 2 (erros estruturais, CSV de teste do grupo,
+    cancelamento) e os resultados obtidos estao em testes_e_resultados\etapa2\LEIA-ME.md.
+
+======================================================================
+7. ATIVAR CONTAS DE DEMONSTRACAO (PHP)
+======================================================================
+
+[A PREENCHER na etapa 3]
+
+======================================================================
+8. POSTO DE PRESENCAS E MODO DE TRABALHO COM DADOS (Java)
+======================================================================
+
+[A PREENCHER na etapa 4: aplicacao_java\iniciar.bat]
+
+======================================================================
+9. EXPORTACAO (Python)
+======================================================================
+
+[A PREENCHER na etapa 7]
+
+======================================================================
+10. RECONSTRUIR O JAR A PARTIR DAS FONTES
+======================================================================
+
+[A PREENCHER na etapa 4]
+
+======================================================================
+11. TESTES E DEMONSTRACAO
+======================================================================
+
+[A PREENCHER na etapa 8]

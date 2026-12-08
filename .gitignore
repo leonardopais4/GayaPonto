@@ -1,11 +1,45 @@
-Trabalho-pratico-LTC-2026-2027.pdf
-Ficheiros-apoio-trabalho-pratico-LTC/
+# .gitignore - ficheiros que o Git NAO guarda no repositorio.
+# Serve para nao publicar segredos nem ficheiros gerados automaticamente.
+
+# --- Segredos e configuracao local (cada pessoa tem a sua) ---
+# No repositorio ficam so os *.exemplo.* sem credenciais reais.
 .env
 config.ini
+config.properties
+config.php
+!*.exemplo.*
+
+# --- Ficheiros gerados pela compilacao (reconstroem-se a partir do codigo) ---
 target/
 bin/
+out/
+*.class
 *.jar
+# O runtime Java e pesado: vai no ZIP de entrega, nao no Git.
+aplicacao_java/runtime/
+
+# --- Python ---
 __pycache__/
+*.pyc
 .venv/
+venv/
+
+# --- PHP portatil (se for usado, vai so no ZIP de entrega) ---
+/php/
+
+# --- Editores e sistema ---
 .vscode/
 .idea/
+*.iml
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# --- Resultados temporarios de execucao ---
+# (os resultados que entram no relatorio vao para testes_e_resultados/ e SAO guardados)
+*.log
+*.tmp
+
+# --- Entrega final (gerada no fim, nao versionada) ---
+entrega/
+*.zip
